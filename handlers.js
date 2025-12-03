@@ -249,6 +249,35 @@ GlobalOffensive.prototype._processSOEconItem = function(item) {
 		item.stickers = stickers;
 	}
 
+    // charms
+    let charmIdBytes = getAttributeValueBytes(299);
+    let charmPatternBytes = getAttributeValueBytes(306);
+
+    if (charmIdBytes && charmPatternBytes) {
+        let charm = {
+            charm_id: charmIdBytes.readUInt32LE(0),
+            pattern: charmPatternBytes.readUInt32LE(0),
+        };
+
+        let charmOffsetXBytes = getAttributeValueBytes(300);
+        if (charmOffsetXBytes) {
+            charm.offset_x = charmOffsetXBytes.readFloatLE(0)
+        }
+
+        let charmOffsetYBytes = getAttributeValueBytes(301);
+        if (charmOffsetYBytes) {
+            charm.offset_y = charmOffsetYBytes.readFloatLE(0)
+        }
+
+        let charmOffsetZBytes = getAttributeValueBytes(302);
+        if (charmOffsetZBytes) {
+            charm.offset_z = charmOffsetZBytes.readFloatLE(0)
+        }
+
+        item.charm = charm
+    }
+
+
 	// def_index-specific attribute parsing
 	switch (item.def_index) {
 		case 1201:
